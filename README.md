@@ -1,132 +1,137 @@
-# StudyFlow — Student Task Management System
+# StudyFlow — Student Task Management System (React)
 
-StudyFlow is a student-focused productivity web application designed to bring assignments, study sessions, academic planning, and progress tracking together in one workspace. Its goal is to help students stay organized, manage deadlines, and build consistent study habits.
+StudyFlow brings assignments, study sessions, exams, notes, team projects and progress tracking
+together in one workspace for students. This is the **React** version of the original
+HTML/CSS/JavaScript project: the same pages and the same look, rebuilt with React components,
+hooks and client-side routing.
+
+**Live demo:** https://student-task-management-system-nu.vercel.app
 
 ## Features
 
-- **Dashboard:** View a central overview of study and task activity.
-- **Task management:** Organize tasks with details such as subject, due date, priority, status, estimated duration, and subtasks.
-- **Calendar:** View academic tasks and deadlines in a calendar-oriented layout.
-- **Academics:** Keep academic information organized.
-- **Study sessions:** Use a dedicated study area with a Pomodoro-style timer.
-- **Progress tracking:** Review study and task-completion activity.
-- **Team workspace:** Organize team-related tasks and collaboration details.
-- **AI assistant interface:** Access the project's AI-assistant page.
-- **Account pages:** Sign-up and sign-in interfaces.
-- **Settings:** Access profile and preference controls.
-- **Personalization:** Light/dark theme controls and a responsive, mobile-first layout.
-- **User-friendly interface:** Navigation, notifications/toasts, and loading states.
+- **Dashboard** — greeting, task stats, study streak, deadline risk, study load, next exam, today's focus tasks, progress ring and daily study goal.
+- **Tasks** — Kanban board (Pending / In Progress / Completed) with drag-and-drop, subject / priority / status filters, search, sub-steps and a "smart next step" suggestion. Repeating tasks (daily / weekly / monthly) add their next occurrence when you finish them.
+- **Calendar** — month and week views of tasks and exams; click a day to add a task on that date.
+- **Academics** — exam tracker with readiness, and quick subject notes.
+- **Study Sessions** — Pomodoro timer (focus / short break / long break) that can be linked to a task and keeps running while you use other pages; session history and today's progress towards your daily goal.
+- **Progress** — study minutes for the last 7 days and completion per subject.
+- **Streak and daily goal** — the streak counts the days in a row with at least one focus session; the daily goal (hours of focus study, set in Settings) is shown on the Dashboard and Study pages.
+- **Teams** — project progress, member workload, team chat and project files.
+- **AI Assistant** — rule-based assistant: what's due, what to do next, pending count, study schedule, reminders and task breakdowns.
+- **Settings** — profile (your name and email are also your login), daily study goal, light/dark theme, accent colour, reminders, export data as JSON, reset your workspace.
+- **Accounts** — sign up and log in (stored in the browser, see *Data and privacy*). Each account has its own workspace: tasks, exams, notes, team, study history and settings. The demo account starts with sample data; new accounts start empty.
+- Toast notifications, confirmation dialogs, deadline reminders, global search and a responsive layout.
 
-> **Note:** Features that depend on external services may require additional configuration. The project files provided are a front-end HTML, CSS, and JavaScript implementation; do not assume a production backend or live AI service is configured.
+## Tech stack
 
-## Technologies Used
+- [React 19](https://react.dev) with function components and hooks
+- [React Router 7](https://reactrouter.com) for page navigation
+- [Vite](https://vite.dev) for the dev server and build
+- [ESLint](https://eslint.org) for linting, with the React Hooks and React Refresh plugins (`eslint.config.js`)
+- Plain CSS (`src/styles.css`, carried over from the original project)
+- Browser `localStorage` for saving data
 
-- **HTML5** — page structure
-- **CSS3** — responsive styling, layout, and theme variables
-- **JavaScript** — client-side interactions and application state
-- **Browser Local Storage** — used by the client-side state implementation to persist supported data
-- **Google Fonts** — DM Sans and Outfit
+## Getting started
 
-## Project Structure
+You need [Node.js](https://nodejs.org) 20.19+ or 22.12+ (required by Vite 8).
 
-```text
-student-task-management-system/
-├── index.html          # Landing page
-├── login.html          # Sign-in page
-├── signup.html         # Account creation page
-├── dashboard.html      # Main dashboard
-├── tasks.html          # Task management
-├── calendar.html       # Calendar view
-├── academics.html      # Academic overview
-├── study.html          # Study sessions and focus timer
-├── progress.html       # Progress and analytics
-├── team.html           # Team workspace
-├── ai.html             # AI assistant interface
-├── settings.html       # Profile and preferences
-├── 404.html            # Page-not-found screen
-├── styles.css          # Shared styles
-└── script.js           # Shared JavaScript and state logic
+```bash
+npm install        # install dependencies (first time only)
+npm run dev        # start the app at http://localhost:5173
 ```
 
-The project may contain additional assets or files depending on the version you use.
+Other commands:
 
-## Getting Started
+```bash
+npm run build      # production build into dist/
+npm run preview    # serve the production build locally
+npm run lint       # check the code with ESLint
+```
 
-### Prerequisites
+**Demo account:** `noor@studyflow.edu` / `password123` (already filled in on the login page).
 
-- A modern web browser
-- A code editor such as Visual Studio Code (recommended)
+## Where the required React concepts are used
 
-### Run locally
+| Concept | Where to look |
+|---|---|
+| **`useState`** | All app data lives in state in `src/context/StoreProvider.jsx` (user, tasks, teams, exams, notes, study history). Pages use it for forms and UI: `Login.jsx` / `Signup.jsx` (inputs, error, "Logging in…"), `Tasks.jsx` (filters), `Calendar.jsx` (month/week, current month), `Academics.jsx` (exam and note forms), `AIAssistant.jsx` (messages, typing), `Settings.jsx`, `Team.jsx`, `Landing.jsx` (contact form), `SiteHeader.jsx` (mobile menu). |
+| **`useEffect`** | `StoreProvider.jsx` — saves to localStorage whenever data changes, and applies the theme/accent colour. `TimerProvider.jsx` — runs the Pomodoro countdown with `setInterval` and clears it in the cleanup function. `AIAssistant.jsx` — reads `?prompt=`, auto-scrolls the chat, refocuses the input. `ToastProvider.jsx` — hides toasts after 3.5 s. `GlobalSearch.jsx`, `TaskModal.jsx`, `ConfirmProvider.jsx` — add/remove document listeners (click outside, Escape key). `TaskModal.jsx` — puts the cursor in the title box. `usePageTitle.js` — sets the browser tab title for each page. `ScrollToTop.jsx`, `Team.jsx`, `App.jsx`. |
+| **`useContext`** | Five contexts in `src/context/`: `StoreContext` (data + actions), `ToastContext` (`showToast`), `ConfirmContext` (`confirm`), `TimerContext` (Pomodoro) and `TaskModalContext` (open the task popup). Every page reads them with `useContext(...)`, e.g. `const { tasks, addTask } = useContext(StoreContext);`. |
+| **`useRef`** | `TaskModal.jsx` (focus the title box), `AIAssistant.jsx` (scroll the chat, refocus the input, block a second question while one is answered), `Team.jsx` (scroll the chat), `GlobalSearch.jsx` (detect clicks outside the search box), `ConfirmProvider.jsx` (the waiting Promise), `ToastProvider.jsx` (toast ids). |
+| **`useMemo` / `useCallback`** | `StoreProvider.jsx` — the actions object and the user object are memoised. `ToastProvider.jsx` / `ConfirmProvider.jsx` — `showToast`, `dismiss`, `confirm`, `close` and the context values keep the same identity between renders. `AIAssistant.jsx` — `addMessage`, `sendMessage`. |
+| **Custom hooks** | `src/hooks/useTaskActions.js` (tick / step / delete with toast + confirm), `useLogout.js` (stop timer, log out, go home), `usePageTitle.js` (tab title). |
+| **Props, composition, lifting state up** | Reusable components with props and `children`: `PageTitle`, `AuthLayout`, `TaskCard`, `TaskCheckbox`, `GoalMeter`, `FeatureCard`, `ConfirmDialog`, `SettingRow`, `SubjectSelect`. The header search text is lifted up to `AppLayout.jsx` and shared with `GlobalSearch` (props) and the Tasks page (`useOutletContext`). The task form state lives in `TaskModalProvider.jsx` and is passed down to the controlled `TaskModal`. |
+| **Lists and conditional rendering** | `.map()` with `key` for Kanban columns, task cards, calendar days, chat messages, history. Conditional rendering: the task popup and confirm dialog exist only while open (`{isOpen && <TaskModal />}`), empty states, logged-in / logged-out header in `SiteHeader.jsx`. |
+| **Forms and validation** | Controlled inputs everywhere (`value` + `onChange`). Login / sign-up checks in `src/utils/auth.js` (email pattern, password length, duplicate email) with error messages; required fields in the task, exam and note forms; Settings goal limited to 1–12. |
+| **Event handling** | `onClick`, `onSubmit`, `onChange`, `onKeyDown` (Enter / Space / Escape), drag and drop on the Kanban board (`onDragStart`, `onDragOver`, `onDrop` in `TaskCard.jsx` / `Tasks.jsx`). |
+| **React Router** | `main.jsx` — `BrowserRouter`. `App.jsx` — `Routes` / `Route`, a nested layout route (`AppLayout.jsx` with `<Outlet />`) and the `*` 404 route (`NotFound.jsx`). Protected route: `AppLayout.jsx` sends signed-out users to `/login` with `<Navigate>`. `Sidebar.jsx` — `NavLink` active links. `useNavigate` (Login, Sign Up, Tasks, `useLogout`), `useLocation` (`ScrollToTop.jsx`, `AppHeader.jsx`), `useSearchParams` (`/ai?prompt=`). |
+| **Images / content through arrays** | Page content is kept in arrays and rendered with `.map()`: `src/data/landing.js` (`FEATURES`, nav links, preview tasks, contact details), `src/data/options.js` (timer modes, AI prompt chips, accent colours, preference switches), `src/data/filters.js` (task filter chips), and the sidebar links in `Sidebar.jsx`. Each feature card in `FEATURES` has an `image` field — see *Adding images* below. |
+| **Promises** | `src/utils/auth.js` — login and sign-up checks return Promises (`.then()` / `.catch()` in `Login.jsx` and `Signup.jsx`). `src/utils/ai.js` — `getAIResponseAsync()` returns a `new Promise` that resolves after a short delay. `src/context/ConfirmProvider.jsx` — `confirm()` returns a Promise that resolves on "Delete" and rejects on "Cancel". `src/utils/workspace.js` — `saveWorkspace()` returns a Promise. `src/utils/auth.js` — `updateAccount()` (used by `Settings.jsx`) checks and saves a new name/email. |
+| **localStorage** | `src/utils/storage.js` — `loadFromStorage()` (safe JSON reading) and `saveToStorage()`. `src/utils/workspace.js` — each account's workspace is saved under its own keys: `sf_user:<account id>`, `sf_tasks:<id>`, `sf_teams:<id>`, `sf_exams:<id>`, `sf_notes:<id>`, `sf_history:<id>`; `sf_session` remembers who is signed in. `sf_users` holds the accounts (`src/utils/auth.js`). Data saved by older versions under the plain keys (`sf_tasks`, ...) is moved to the account that was signed in the first time the app runs, so nothing is lost. |
 
-1. Clone the repository:
+## Adding images
 
-   ```bash
-   git clone https://github.com/anaminoor/student-task-management-system.git
-   ```
+The landing page's feature cards are built from the `FEATURES` array in `src/data/landing.js`.
+To show a picture on a card, put the image in `src/assets/`, import it, and set `image`:
 
-2. Move into the project directory:
+```js
+import plannerImage from '../assets/planner.png';
 
-   ```bash
-   cd student-task-management-system
-   ```
+export const FEATURES = [
+  // ...
+  { id: 'planner', /* ... */ image: plannerImage, imageAlt: 'Weekly planner screenshot' },
+];
+```
 
-3. Open the folder in Visual Studio Code:
+`FeatureCard.jsx` shows the image automatically when `image` is set.
 
-   ```bash
-   code .
-   ```
+## Project structure
 
-4. Run the website using a local development server. In VS Code, you can use the **Live Server** extension and open `index.html`.
+```text
+studyflow-react/
+├── index.html              # page shell (fonts, favicon, <div id="root">)
+├── public/favicon.svg      # tab icon
+├── eslint.config.js        # lint rules (npm run lint)
+├── vercel.json             # Vercel build settings; lets links like /tasks work
+└── src/
+    ├── main.jsx            # starts React: router + providers + <App />
+    ├── App.jsx             # list of routes (pages)
+    ├── styles.css          # all styling (from the original project)
+    ├── pages/              # one component per page (Dashboard, Tasks, Calendar, ...)
+    ├── components/         # shared pieces: layout, sidebar, header, task card, task popup, ...
+    ├── context/            # app-wide state: store, toasts, confirm dialog, timer, task popup
+    ├── hooks/              # useTaskActions, useLogout, usePageTitle
+    ├── data/               # demo data and the arrays the pages are built from
+    └── utils/              # plain helper functions (dates, tasks, calendar, AI replies, auth, storage, ...)
+```
 
-   Alternatively, open `index.html` directly in a browser. A local server is generally preferable for testing.
+## Changes from the HTML version
 
-## How to Use
+The pages look and behave the same. Things that changed:
 
-1. Open `index.html` to visit the landing page.
-2. Use **Sign Up** or **Sign In** to access the account interface.
-3. Navigate through the dashboard and pages using the sidebar.
-4. Add and organize tasks, review deadlines, and use the study-session tools.
-5. Explore progress, academics, teams, AI assistant, and settings pages.
-6. Use the theme control to switch between light and dark appearance.
+- **One app instead of 13 HTML files.** The sidebar, header and task popup are written once and shared; moving between pages no longer reloads.
+- **Fixed: dates were a day off** for anyone east of UTC (e.g. India), so the calendar showed today's tasks on the wrong day (or not at all).
+- **Fixed:** the Progress chart counted today's sessions as yesterday's after midday; calendar "next month" from the 31st skipped a month; deleting all exams or notes brought the demo ones back after a reload; corrupted saved data crashed the app.
+- **Improved:** the Pomodoro timer keeps running when you change pages and stays accurate in a background tab; filter chips, prompt chips and calendar days work with the keyboard; Escape closes popups.
+- **Fixed (React version):** "Log Out" inside the app now goes to the home page (it went to the login page); the task popup puts the cursor in the title box; the Start button label fits its button; a click straight after closing a popup is no longer lost; logging out stops a running Pomodoro timer; added a tab icon.
 
-## Live Demo
+## Deployment (Vercel)
 
-🚀 [View Live Website](https://your-project.vercel.app)
+Import the repository in Vercel. `vercel.json` tells Vercel how to build the app (framework Vite,
+build command `npm run build`, output folder `dist`) and sends every address to `index.html`, so
+opening or refreshing a page such as `/tasks` works.
 
-## Data and Privacy
+## Data and privacy
 
-This version uses client-side JavaScript and browser storage for supported application state. Data saved in browser storage is specific to that browser and origin; it is not automatically synchronized between devices. Avoid entering real passwords or sensitive personal information into a demo application unless authentication and data protection have been properly implemented.
+Everything is stored in your browser's `localStorage`. It stays on that browser and device and
+is not sent anywhere. Accounts and passwords are stored **as plain text** in the browser, because
+this is a demo without a server — don't use a real password.
 
-## Future Improvements
+## Known limitations
 
-Possible next steps for the project include:
-
-- Add a secure backend and database for accounts and synchronized data.
-- Implement secure authentication and password reset flows.
-- Connect the AI assistant to a configured AI service.
-- Add reminders and notifications for upcoming deadlines.
-- Improve automated testing and accessibility.
-- Add deployment instructions and screenshots.
-
-## Contributing
-
-If you are extending the project:
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Make and test your changes.
-4. Commit your work with a clear message.
-5. Open a pull request describing the changes.
-
-## Author
-
-**Noor Anami**
-
-## Repository
-
-[Student Task Management System on GitHub](https://github.com/anaminoor/student-task-management-system)
-
----
-
-*StudyFlow — your smarter student life.*
+- The AI Assistant is rule-based (keyword matching); it does not call a real AI service.
+- "Remember me", reminder e-mails and sound effects are settings only; they don't do anything yet.
+- Repeating tasks add their next occurrence when finished; future occurrences aren't shown on the calendar ahead of time.
+- Accounts live in one browser: they aren't synced between devices.
+- Team files store the file name only; the file itself isn't uploaded.
+- There is one team workspace.
