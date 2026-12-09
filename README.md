@@ -5,7 +5,7 @@ together in one workspace for students. This is the **React** version of the ori
 HTML/CSS/JavaScript project: the same pages and the same look, rebuilt with React components,
 hooks and client-side routing.
 
-**Live demo:** https://student-task-management-system-nu.vercel.app
+**Live demo:** https://studyflow-ebon-alpha.vercel.app
 
 ## Features
 
