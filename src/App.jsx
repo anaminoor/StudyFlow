@@ -15,6 +15,7 @@ import NotFound from './pages/NotFound.jsx';
 // The public pages above are loaded straight away, because visitors see them first.
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const Tasks = lazy(() => import('./pages/Tasks.jsx'));
+const TaskDetail = lazy(() => import('./pages/TaskDetail.jsx'));
 const Calendar = lazy(() => import('./pages/Calendar.jsx'));
 const Academics = lazy(() => import('./pages/Academics.jsx'));
 const Study = lazy(() => import('./pages/Study.jsx'));
@@ -46,6 +47,8 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/tasks" element={<Tasks />} />
+            {/* Dynamic route: ":taskId" matches any task id, e.g. /tasks/t1 (read with useParams) */}
+            <Route path="/tasks/:taskId" element={<TaskDetail />} />
             <Route path="/calendar" element={<Calendar />} />
             <Route path="/academics" element={<Academics />} />
             <Route path="/study" element={<Study />} />

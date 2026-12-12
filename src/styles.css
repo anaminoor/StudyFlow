@@ -1056,3 +1056,18 @@ button.filter-chip, button.prompt-chip { font-family: inherit; }
 .api-tasks .mini-empty p { margin: 0 0 10px; }
 .api-task-list { list-style: none; margin: 8px 0 0; padding: 0; }
 .api-task-list .academic-item { grid-template-columns: 1fr auto; align-items: center; }
+
+/* Task title links to the task's own page (TaskCard.jsx -> /tasks/:taskId) */
+.task-title-link { color: inherit; text-decoration: none; }
+.task-title-link:hover, .task-title-link:focus-visible { text-decoration: underline; }
+
+/* Task detail page (TaskDetail.jsx) */
+.task-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 0 0 18px; }
+.task-detail-grid dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.task-detail-grid dd { margin: 4px 0 0; color: var(--ink); font-size: 14px; }
+.task-detail-grid .priority { margin-left: 0; font-size: 12px; }
+.task-detail-heading { font: 600 15px Outfit, sans-serif; color: var(--ink); margin: 0 0 6px; }
+.task-detail-notes { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 18px; }
+.task-detail-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.task-detail-steps li { color: var(--ink); font-size: 13px; }
+.task-detail-steps li.done-step { color: var(--muted); text-decoration: line-through; }

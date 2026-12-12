@@ -1,4 +1,5 @@
 import { useContext } from 'react';
+import { Link } from 'react-router-dom';
 import { TaskModalContext } from '../context/TaskModalContext.js';
 import { useTaskActions } from '../hooks/useTaskActions.js';
 import { formatDateLabel } from '../utils/dates.js';
@@ -33,7 +34,9 @@ export default function TaskCard({ task }) {
           onToggle={() => toggleTaskWithToast(task.id)}
         />
         <div className="task-details">
-          <strong style={task.completed ? DONE_TITLE_STYLE : undefined}>{task.title}</strong>
+          <Link className="task-title-link" to={`/tasks/${task.id}`}>
+            <strong style={task.completed ? DONE_TITLE_STYLE : undefined}>{task.title}</strong>
+          </Link>
           {task.notes && <p>{task.notes}</p>}
 
           <div className="task-meta">
