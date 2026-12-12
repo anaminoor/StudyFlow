@@ -3,6 +3,7 @@ import { useNavigate, useOutletContext } from 'react-router-dom';
 import { StoreContext } from '../context/StoreContext.js';
 import { TaskModalContext } from '../context/TaskModalContext.js';
 import { ToastContext } from '../context/ToastContext.js';
+import ApiTasks from '../components/ApiTasks.jsx';
 import PageTitle from '../components/PageTitle.jsx';
 import TaskCard from '../components/TaskCard.jsx';
 import { NO_FILTERS, TASK_FILTERS } from '../data/filters.js';
@@ -133,6 +134,8 @@ export default function Tasks() {
           </>
         )}
       </div>
+
+      <ApiTasks />
     </>
   );
 }

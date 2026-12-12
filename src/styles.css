@@ -1046,3 +1046,13 @@ button.filter-chip, button.prompt-chip { font-family: inherit; }
 .goal-meter .progress-bar-track { background: var(--line); }
 .pomodoro-card .goal-meter { max-width: 280px; margin: 0 auto; }
 .pomodoro-card .goal-meter-header { font-size: 12px; }
+
+/* Loading spinner box (lazy-loaded pages, sample tasks from the API) */
+.loading-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 32px 16px; color: var(--muted); font-size: 13px; }
+.loading-box .load-spinner { margin-top: 0; }
+
+/* "Import sample tasks" panel on the Tasks page (ApiTasks.jsx) */
+.api-tasks { margin-top: 16px; }
+.api-tasks .mini-empty p { margin: 0 0 10px; }
+.api-task-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.api-task-list .academic-item { grid-template-columns: 1fr auto; align-items: center; }
