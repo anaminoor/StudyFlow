@@ -9,13 +9,16 @@ import { emptyTaskForm, formToTaskFields } from '../utils/taskForm.js';
 // "Import sample tasks" panel on the Tasks page. It loads to-dos from a REST API
 // (utils/api.js) and shows one of four states: loading, error (with Retry), empty, or the list.
 export default function ApiTasks() {
-  const { addTask, firstName } = useContext(StoreContext);
+  const { tasks, addTask, firstName } = useContext(StoreContext);
   const { showToast } = useContext(ToastContext);
   const [status, setStatus] = useState('loading'); // 'loading' | 'success' | 'error'
   const [todos, setTodos] = useState([]);
   const [error, setError] = useState('');
-  const [importedIds, setImportedIds] = useState([]);
   const [attempt, setAttempt] = useState(0); // Retry adds 1, which runs the effect again
+
+  // Imported tasks remember which to-do they came from (importId), so this list is worked
+  // out from the saved tasks: it survives leaving the page, and deleting the task frees it.
+  const importedIds = tasks.map((task) => task.importId);
 
   useEffect(() => {
     let ignore = false; // set when the page is left before the answer arrives
@@ -47,14 +50,14 @@ export default function ApiTasks() {
   // A to-do becomes a StudyFlow task: the task form's defaults plus the to-do's text, due in a
   // week. addTask builds the full task with createTask (utils/tasks.js) and saves it.
   const importTodo = (todo) => {
+    if (importedIds.includes(todo.id)) return;
     const form = {
       ...emptyTaskForm(firstName, toISODate(addDays(new Date(), 7))),
       title: todo.todo,
       status: todo.completed ? 'completed' : 'pending',
       notes: 'Imported from the DummyJSON sample tasks.',
     };
-    addTask(formToTaskFields(form, firstName));
-    setImportedIds((prev) => [...prev, todo.id]);
+    addTask({ ...formToTaskFields(form, firstName), importId: todo.id });
     showToast(`"${todo.todo}" added to your tasks.`);
   };
 
