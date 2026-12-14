@@ -12,12 +12,19 @@ export function getCoverUrl(coverId) {
   return coverId ? `${COVER_URL}/${coverId}-M.jpg` : '';
 }
 
+// "A", "A, B", or "A, B et al." when there are more (some books list 10+ authors).
+function formatAuthors(names) {
+  if (!Array.isArray(names) || names.length === 0) return 'Unknown author';
+  const shown = names.slice(0, 2).join(', ');
+  return names.length > 2 ? `${shown} et al.` : shown;
+}
+
 // Turns one result from the API into the shape the page uses.
 function toBook(doc) {
   return {
     key: doc.key,
     title: doc.title || 'Untitled',
-    author: Array.isArray(doc.author_name) && doc.author_name.length ? doc.author_name.join(', ') : 'Unknown author',
+    author: formatAuthors(doc.author_name),
     year: doc.first_publish_year || null,
     coverUrl: getCoverUrl(doc.cover_i),
     link: `${BOOK_PAGE_URL}${doc.key}`,

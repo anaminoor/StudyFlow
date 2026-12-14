@@ -55,6 +55,14 @@ describe('searchBooks', () => {
     ]);
   });
 
+  it('shortens a long author list to the first two names', async () => {
+    fetchMock.mockResolvedValue(jsonResponse({
+      docs: [{ key: '/works/OL3W', title: 'Chemistry', author_name: ['Brown', 'LeMay', 'Bursten', 'Murphy'] }],
+    }));
+    const [book] = await searchBooks('chemistry');
+    expect(book.author).toBe('Brown, LeMay et al.');
+  });
+
   it('passes the AbortController signal to fetch', async () => {
     fetchMock.mockResolvedValue(jsonResponse({ docs: [] }));
     const controller = new AbortController();
