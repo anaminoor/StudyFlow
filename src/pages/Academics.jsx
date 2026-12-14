@@ -3,6 +3,7 @@ import { StoreContext } from '../context/StoreContext.js';
 import { ToastContext } from '../context/ToastContext.js';
 import { ConfirmContext } from '../context/ConfirmContext.js';
 import PageTitle from '../components/PageTitle.jsx';
+import BookSearch from '../components/BookSearch.jsx';
 import { SUBJECTS } from '../data/defaults.js';
 import { sortExamsByDate } from '../utils/academics.js';
 import { formatDateLabel } from '../utils/dates.js';
@@ -129,6 +130,8 @@ export default function Academics() {
           </div>
         </section>
       </div>
+
+      <BookSearch />
     </>
   );
 }

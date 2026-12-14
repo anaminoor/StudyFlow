@@ -1099,6 +1099,25 @@ select.form-input { cursor: pointer; }
 .readiness-meter { display: grid; gap: 6px; min-width: 120px; }
 .readiness-meter span { color: var(--blue); font: 700 13px var(--font-head); }
 
+/* Find Study Books (BookSearch.jsx) — sits below the two Academics panels */
+.book-search { margin-top: 18px; }
+.book-search .compact-form { gap: 12px; }
+.book-status { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; color: var(--muted); font-size: 13px; }
+.book-spinner { width: 18px; height: 18px; border: 2.5px solid var(--soft-2); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.book-error { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 12px; background: var(--red-soft); }
+.book-error p { margin: 0; color: var(--red-text); font-size: 13px; font-weight: 600; }
+.book-results-label { margin: 0 0 10px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.book-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+.book-cover { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--soft-2); }
+.book-cover-fallback { display: grid; place-items: center; color: var(--muted); font: 700 34px var(--font-head); }
+.book-info { display: flex; flex: 1; flex-direction: column; gap: 3px; padding: 10px 12px 12px; }
+.book-info strong { color: var(--ink); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.book-info small { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.book-info a { margin-top: auto; padding-top: 6px; color: var(--blue); font-size: 12px; font-weight: 600; text-decoration: none; }
+.book-info a:hover { text-decoration: underline; }
+
 /* ---- Study sessions ---- */
 .study-layout { display: flex; flex-direction: column; gap: 18px; }
 .pomodoro-card { padding: 28px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); text-align: center; box-shadow: var(--shadow-xs); }
