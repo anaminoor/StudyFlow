@@ -14,6 +14,7 @@ import {
 } from '../utils/tasks.js';
 import { createExam, createNote } from '../utils/academics.js';
 import { createStudySession } from '../utils/study.js';
+import { ACCENT_OPTIONS } from '../data/options.js';
 import { createStarterWorkspace, loadSession, loadWorkspace, saveSession, saveWorkspace } from '../utils/workspace.js';
 
 // Runs once, when the app starts: who is signed in, and that account's saved workspace.
@@ -58,8 +59,10 @@ export default function StoreProvider({ children }) {
   // Apply the theme and accent colour to the whole page (applyPreferences() in script.js).
   const { theme, accent } = user.preferences;
   useEffect(() => {
+    const accentOption = ACCENT_OPTIONS.find((option) => option.value === accent) || ACCENT_OPTIONS[0];
     document.documentElement.dataset.theme = theme || 'light';
-    document.documentElement.style.setProperty('--blue', accent || 'royalblue');
+    document.documentElement.style.setProperty('--blue', accentOption.value);
+    document.documentElement.style.setProperty('--blue-soft', accentOption.soft);
   }, [theme, accent]);
 
   // Actions that change the data. They only use the setters' "previous value" form

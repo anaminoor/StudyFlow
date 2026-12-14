@@ -3,6 +3,7 @@ import { StoreContext } from '../context/StoreContext.js';
 import { getWeeklyStudyMinutes } from '../utils/study.js';
 import { getSubjectProgress } from '../utils/tasks.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 export default function Progress() {
   usePageTitle('Progress — StudyFlow');
@@ -13,13 +14,17 @@ export default function Progress() {
 
   return (
     <>
+      <PageTitle title="Progress" subtitle="Your study time this week and how far along each subject is." />
       <div className="analytics-grid">
         <div className="chart-card">
           <h3>Weekly Study Minutes</h3>
           <div className="bar-chart" role="img" aria-label={chartSummary}>
             {week.map((day, index) => (
               <div className="chart-column" key={index}>
-                <div className="bar-fill" style={{ height: `${day.height}%` }} title={`${day.minutes} min`} />
+                <span className="chart-value">{day.minutes ? `${day.minutes}m` : ''}</span>
+                <div className="bar-track">
+                  <div className="bar-fill" style={{ height: `${day.height}%` }} title={`${day.minutes} min`} />
+                </div>
                 <span className="chart-label">{day.label}</span>
               </div>
             ))}

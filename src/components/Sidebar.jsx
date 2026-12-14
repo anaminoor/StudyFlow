@@ -3,27 +3,20 @@ import { Link, NavLink } from 'react-router-dom';
 import { StoreContext } from '../context/StoreContext.js';
 import { useLogout } from '../hooks/useLogout.js';
 import ThemeToggle from './ThemeToggle.jsx';
+import Icon from './Icon.jsx';
 
+// `icon` is a name from components/Icon.jsx.
 const NAV_LINKS = [
-  { to: '/dashboard', icon: '⌂', label: 'Dashboard' },
-  { to: '/tasks', icon: '✓', label: 'Tasks' },
-  { to: '/calendar', icon: '▣', label: 'Calendar' },
-  { to: '/academics', icon: '◎', label: 'Academics' },
-  { to: '/study', icon: '◷', label: 'Study Sessions' },
-  { to: '/progress', icon: '📊', label: 'Progress' },
-  { to: '/team', icon: '👥', label: 'Teams' },
-  { to: '/ai', icon: '✦', label: 'AI Assistant' },
-  { to: '/settings', icon: '⚙', label: 'Settings' },
+  { to: '/dashboard', icon: 'home', label: 'Dashboard' },
+  { to: '/tasks', icon: 'tasks', label: 'Tasks' },
+  { to: '/calendar', icon: 'calendar', label: 'Calendar' },
+  { to: '/academics', icon: 'academics', label: 'Academics' },
+  { to: '/study', icon: 'study', label: 'Study Sessions' },
+  { to: '/progress', icon: 'progress', label: 'Progress' },
+  { to: '/team', icon: 'team', label: 'Teams' },
+  { to: '/ai', icon: 'sparkle', label: 'AI Assistant' },
+  { to: '/settings', icon: 'settings', label: 'Settings' },
 ];
-
-const LOGOUT_BUTTON_STYLE = {
-  border: 0,
-  background: 'transparent',
-  cursor: 'pointer',
-  fontSize: 16,
-  color: 'crimson',
-  padding: 6,
-};
 
 export default function Sidebar() {
   const { user } = useContext(StoreContext);
@@ -40,14 +33,14 @@ export default function Sidebar() {
         {/* NavLink adds the "active" class to the link for the current page. */}
         {NAV_LINKS.map((link) => (
           <NavLink key={link.to} className="sidebar-link" to={link.to}>
-            <span className="rail-icon" aria-hidden="true">{link.icon}</span>
+            <span className="rail-icon"><Icon name={link.icon} /></span>
             <span>{link.label}</span>
           </NavLink>
         ))}
       </nav>
 
       <div className="sidebar-user">
-        <Link className="user-avatar-btn" to="/settings" style={{ flex: 1 }}>
+        <Link className="user-avatar-btn" to="/settings">
           <div className="user-avatar">{user.avatar}</div>
           <div className="user-info">
             <strong>{user.name}</strong>
@@ -56,8 +49,8 @@ export default function Sidebar() {
         </Link>
         <div className="sidebar-user-actions">
           <ThemeToggle />
-          <button type="button" onClick={handleLogout} title="Log Out" aria-label="Log Out" style={LOGOUT_BUTTON_STYLE}>
-            🚪
+          <button type="button" className="sidebar-logout" onClick={handleLogout} title="Log Out" aria-label="Log Out">
+            <Icon name="logout" />
           </button>
         </div>
       </div>

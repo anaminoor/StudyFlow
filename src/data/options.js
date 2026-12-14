@@ -21,11 +21,13 @@ export const THEME_OPTIONS = [
   { value: 'dark', label: 'Dark' },
 ];
 
+// `soft` is a see-through tint of the colour, used for light backgrounds (active menu item,
+// chips, highlights). Being see-through, it works on both the light and the dark theme.
 export const ACCENT_OPTIONS = [
-  { value: 'royalblue', label: 'Blue' },
-  { value: 'seagreen', label: 'Green' },
-  { value: 'crimson', label: 'Red' },
-  { value: 'darkorchid', label: 'Violet' },
+  { value: 'royalblue', label: 'Blue', soft: 'rgba(65, 105, 225, 0.12)' },
+  { value: 'seagreen', label: 'Green', soft: 'rgba(46, 139, 87, 0.14)' },
+  { value: 'crimson', label: 'Red', soft: 'rgba(220, 20, 60, 0.11)' },
+  { value: 'darkorchid', label: 'Violet', soft: 'rgba(153, 50, 204, 0.12)' },
 ];
 
 export const PREFERENCE_TOGGLES = [

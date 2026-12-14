@@ -4,6 +4,7 @@ import { TaskModalContext } from '../context/TaskModalContext.js';
 import { useLogout } from '../hooks/useLogout.js';
 import GlobalSearch from './GlobalSearch.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
+import Icon from './Icon.jsx';
 
 export default function AppHeader({ searchQuery, onSearchChange }) {
   const { openTaskModal } = useContext(TaskModalContext);
@@ -19,8 +20,8 @@ export default function AppHeader({ searchQuery, onSearchChange }) {
           <button type="button" className="button button-primary button-small" onClick={() => openTaskModal()}>
             {pathname === '/team' ? '+ Assign Task' : '+ New Task'}
           </button>
-          <a className="logout-link" href="/" onClick={handleLogout} style={{ fontSize: 13, fontWeight: 600 }}>
-            Log Out
+          <a className="logout-link" href="/" onClick={handleLogout}>
+            <Icon name="logout" size={16} /> Log Out
           </a>
         </div>
       </div>

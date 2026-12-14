@@ -18,9 +18,6 @@ import { formatStudyTime, getDailyGoalProgress, getStudyStreak } from '../utils/
 import GoalMeter from '../components/GoalMeter.jsx';
 import { usePageTitle } from '../hooks/usePageTitle.js';
 
-const PANEL_STYLE = { padding: 24, borderRadius: 20, border: '1px solid var(--line)', boxShadow: '0 8px 20px var(--line)' };
-const SUMMARY_STYLE = { borderRadius: 20, padding: 24 };
-const VIEW_ALL_STYLE = { color: 'var(--blue)', fontSize: 12, fontWeight: 600, textDecoration: 'none' };
 const DONE_TITLE_STYLE = { textDecoration: 'line-through', opacity: 0.7 };
 
 export default function Dashboard() {
@@ -56,7 +53,6 @@ export default function Dashboard() {
 
   return (
     <>
-
       <div className="greeting-card">
         <div className="greeting-text">
           <h2>{getTimeGreeting()}, <span>{firstName}</span>! 👋</h2>
@@ -93,11 +89,11 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <div className="dash-content" style={{ marginTop: 0 }}>
-        <div className="tasks-panel" style={PANEL_STYLE}>
+      <div className="dash-content">
+        <div className="tasks-panel">
           <div className="panel-heading">
             <h3>Today's Focus Tasks</h3>
-            <Link to="/tasks" style={VIEW_ALL_STYLE}>View All →</Link>
+            <Link to="/tasks" className="view-all-link">View All →</Link>
           </div>
           <div>
             {focusTasks.length === 0 ? (
@@ -127,11 +123,11 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="summary-panel" style={SUMMARY_STYLE}>
+        <div className="summary-panel">
           <h3>Your Daily Progress</h3>
           <div
             className="progress-ring"
-            style={{ background: `conic-gradient(var(--blue) 0 ${stats.percent}%, var(--line) ${stats.percent}%)` }}
+            style={{ background: `conic-gradient(var(--blue) 0 ${stats.percent}%, var(--soft-2) ${stats.percent}%)` }}
           >
             <div>
               <strong>{stats.percent}%</strong>

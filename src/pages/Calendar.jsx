@@ -4,6 +4,7 @@ import { TaskModalContext } from '../context/TaskModalContext.js';
 import { WEEKDAY_NAMES, getItemsOnDate, getMonthDays, getWeekDays, shiftCalendar } from '../utils/calendar.js';
 import { clickableProps } from '../utils/a11y.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const VIEWS = [
   { key: 'month', label: 'Month View' },
@@ -99,6 +100,7 @@ export default function Calendar() {
 
   return (
     <>
+      <PageTitle title="Calendar" subtitle="See every deadline and exam by month or week. Click a day to plan a task." />
       <div className="calendar-card">
         <div className="calendar-controls">
           <h3>{viewDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</h3>

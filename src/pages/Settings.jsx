@@ -9,6 +9,7 @@ import { applyProfileEdits, normalizeUser } from '../utils/user.js';
 import { exportStudyData } from '../utils/storage.js';
 import { formatStatus } from '../utils/tasks.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 // "Reset" puts the signed-in account's workspace back to how it started: the sample data for
 // the demo account, an empty workspace for everyone else. Other accounts are not touched.
@@ -29,7 +30,6 @@ const ACCOUNT_RESET = {
 
 const FIELD_STYLE = { marginBottom: 16 };
 const HINT_STYLE = { color: 'var(--muted)' };
-const DANGER_TEXT = { color: 'crimson' };
 
 // The Settings form shows these values (as strings, like the inputs give back).
 // `theme` starts as null, meaning "show the current theme": the 🌙 button in the header can
@@ -108,6 +108,7 @@ export default function Settings() {
 
   return (
     <>
+      <PageTitle title="Settings" subtitle="Update your profile, theme and reminders, or back up your data." />
       <div className="settings-card">
         <div className="settings-section">
           <h3>Profile Information</h3>
@@ -140,7 +141,7 @@ export default function Settings() {
             </div>
             <div style={{ display: 'flex', gap: 12 }}>
               <button type="submit" className="button button-primary button-small">Save Changes</button>
-              <button type="button" className="button button-secondary button-small" onClick={handleLogout} style={DANGER_TEXT}>
+              <button type="button" className="button button-danger-soft button-small" onClick={handleLogout}>
                 Log Out
               </button>
             </div>
@@ -168,7 +169,7 @@ export default function Settings() {
             <button className="button button-secondary button-small" type="button" onClick={handleExport}>Export JSON</button>
           </SettingRow>
           <SettingRow className="setting-row danger-row" title={reset.title} hint={reset.hint}>
-            <button className="button button-secondary button-small" type="button" onClick={handleReset} style={DANGER_TEXT}>Reset</button>
+            <button className="button button-danger-soft button-small" type="button" onClick={handleReset}>Reset</button>
           </SettingRow>
         </div>
       </div>

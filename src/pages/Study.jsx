@@ -6,6 +6,7 @@ import { formatSessionTime, getDailyGoalProgress, getStudyPlan } from '../utils/
 import GoalMeter from '../components/GoalMeter.jsx';
 import { getRiskLevel } from '../utils/tasks.js';
 import { usePageTitle } from '../hooks/usePageTitle.js';
+import PageTitle from '../components/PageTitle.jsx';
 
 const RING_LENGTH = 690; // circumference of the timer ring (matches stroke-dasharray in styles.css)
 const HEADING_STYLE = { font: '700 24px Outfit, sans-serif', margin: '0 0 20px', color: 'var(--ink)' };
@@ -27,6 +28,7 @@ export default function Study() {
 
   return (
     <>
+      <PageTitle title="Study Sessions" subtitle="Focus in Pomodoro blocks, pick a task to work on, and look back at past sessions." />
       <div className="study-layout">
         <div className="pomodoro-card">
           <h2 style={HEADING_STYLE}>Focus Timer</h2>

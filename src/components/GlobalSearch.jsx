@@ -2,6 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { StoreContext } from '../context/StoreContext.js';
 import { searchStudyItems } from '../utils/search.js';
+import Icon from './Icon.jsx';
 
 // Header search box with a dropdown of matching tasks, exams and notes.
 // The typed text lives in AppLayout so the Tasks page can filter by it too.
@@ -25,7 +26,7 @@ export default function GlobalSearch({ query, onQueryChange }) {
 
   return (
     <div className="search-bar-wrap" ref={wrapper}>
-      <span className="search-icon" aria-hidden="true">🔍</span>
+      <span className="search-icon"><Icon name="search" size={16} /></span>
       <input
         type="text"
         className="search-input"
