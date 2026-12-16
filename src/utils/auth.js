@@ -50,7 +50,12 @@ export function readAuthUsers() {
     throw new Error('Saved account data is invalid. Clear this site’s saved data and try again.');
   }
 
-  const users = saved.map(withId);
+  // The demo account always uses the current demo password, even if an older one was saved.
+  const users = saved.map(withId).map((account) =>
+    account.id === DEMO_ACCOUNT.id && account.password !== DEMO_ACCOUNT.password
+      ? { ...account, password: DEMO_ACCOUNT.password }
+      : account,
+  );
   let changed = !stored || users.some((account, index) => account !== saved[index]);
   if (!users.some((account) => account.id === DEMO_ACCOUNT.id)) {
     users.push({ ...DEMO_ACCOUNT });

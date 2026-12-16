@@ -36,6 +36,14 @@ describe('validateLoginCredentials', () => {
     expect(user).toMatchObject({ id: DEMO_ACCOUNT.id, email: DEMO_ACCOUNT.email });
   });
 
+  it('logs in to the demo account with the current password when an old one was saved', async () => {
+    const oldDemo = { ...DEMO_ACCOUNT, name: 'Renamed', password: 'old-demo-password' };
+    localStorage.setItem('sf_users', JSON.stringify([oldDemo]));
+    const user = await validateLoginCredentials(DEMO_ACCOUNT.email, DEMO_ACCOUNT.password);
+    expect(user).toMatchObject({ id: DEMO_ACCOUNT.id, name: 'Renamed' });
+    await expect(validateLoginCredentials(DEMO_ACCOUNT.email, 'old-demo-password')).rejects.toThrow('password is incorrect');
+  });
+
   it('rejects a wrong password', async () => {
     await expect(validateLoginCredentials(DEMO_ACCOUNT.email, 'wrong-password')).rejects.toThrow('password is incorrect');
   });
