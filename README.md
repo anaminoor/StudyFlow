@@ -52,7 +52,7 @@ npm run lint       # check the code with ESLint
 npm test           # run all tests once (Vitest)
 ```
 
-**Demo account:** `noor@studyflow.edu` / `password123` (already filled in on the login page).
+**Demo account:** `noor@studyflow.edu` / `noor2007` (already filled in on the login page).
 
 ## Where the required React concepts are used
 

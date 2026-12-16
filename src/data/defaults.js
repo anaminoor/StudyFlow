@@ -25,7 +25,7 @@ export const DEMO_ACCOUNT = {
   id: 'demo',
   name: DEFAULT_USER.name,
   email: DEFAULT_USER.email,
-  password: 'password123',
+  password: 'noor2007',
 };
 
 export const DEFAULT_TASKS = [
